@@ -53,8 +53,12 @@ case $status in
 esac
 
 items=
-while read -r repository app_id name tag <&3; do
+while read -r repository app_id name <&3; do
   case $repository in '' | '#'*) continue ;; esac
+  tag=
+  if [[ $name =~ ^(.*[^[:blank:]])[[:blank:]]+(v[0-9][^[:blank:]]*)$ ]]; then
+    name=${BASH_REMATCH[1]} tag=${BASH_REMATCH[2]}
+  fi
   if [ -z "$tag" ]; then
     latest=$(curl -fsSIL -o /dev/null -w '%{url_effective}' "https://github.com/$repository/releases/latest")
     tag=${latest##*/}
