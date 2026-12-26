@@ -7,3 +7,6 @@
 junkerderprovinz/arrowloop      io.github.junkerderprovinz.arrowloop    ArrowLoop
 junkerderprovinz/trickwork      io.github.junkerderprovinz.trickwork    TrickWork
 junkerderprovinz/desktop-goose-unleashed io.github.junkerderprovinz.desktop_goose_unleashed Desktop Goose Unleashed
+junkerderprovinz/knightloader   io.github.junkerderprovinz.knightloader KnightLoader
+junkerderprovinz/cannoncommander io.github.junkerderprovinz.cannoncommander CannonCommander
+junkerderprovinz/knightsight    io.github.junkerderprovinz.knightsight  KnightSight
