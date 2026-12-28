@@ -70,6 +70,7 @@ You can skip all of this and click Install on [the page](https://junkerderprovin
 | App | App ID |
 |-----|--------|
 | [ArrowLoop](https://github.com/junkerderprovinz/arrowloop) | `io.github.junkerderprovinz.arrowloop` |
+| [BombVault](https://github.com/junkerderprovinz/bombvault) | `io.github.junkerderprovinz.bombvault` |
 | [CannonCommander](https://github.com/junkerderprovinz/cannoncommander) | `io.github.junkerderprovinz.cannoncommander` |
 | [Desktop Goose Unleashed](https://github.com/junkerderprovinz/desktop-goose-unleashed) | `io.github.junkerderprovinz.desktop_goose_unleashed` |
 | [KnightLoader](https://github.com/junkerderprovinz/knightloader) | `io.github.junkerderprovinz.knightloader` |
