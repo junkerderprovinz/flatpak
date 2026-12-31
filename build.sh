@@ -12,8 +12,9 @@ set -euo pipefail
 out=${1:?usage: build.sh OUT}
 base_url=${BASE_URL:-https://junkerderprovinz.github.io/flatpak}
 apps=${APPS:-apps.txt}
-# Versions kept per app and architecture, so a bad release can be undone
-# with `flatpak update --commit`. Pages stops at about 1 GB.
+# Versions kept per app, so a bad release can be undone with
+# `flatpak update --commit`. Pages stops at about 1 GB, and two versions for
+# both architectures come close to that, so ARM keeps only the newest one.
 keep=${KEEP_VERSIONS:-2}
 limit_mb=${LIMIT_MB:-900}
 here=$(cd "$(dirname "$0")" && pwd)
@@ -102,8 +103,14 @@ EOF
       </li>"
 done 3< "$apps"
 
-flatpak build-update-repo --gpg-sign="$key" \
-  --generate-static-deltas --prune --prune-depth=$((keep - 1)) \
+# The depth of a branch only adds to the one for all, it cannot go below it.
+older=()
+for ref in $(ostree refs --repo="$repo" | grep '/x86_64/'); do
+  older+=("--retain-branch-depth=$ref=$((keep - 1))")
+done
+ostree prune --repo="$repo" --refs-only --depth=0 "${older[@]}"
+
+flatpak build-update-repo --gpg-sign="$key" --generate-static-deltas \
   --title="Junker der Provinz" --homepage="$base_url/" \
   --comment="Desktop apps by Junker der Provinz" "$repo"
 

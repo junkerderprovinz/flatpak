@@ -81,7 +81,7 @@ You can skip all of this and click Install on [the page](https://junkerderprovin
 
 <p><a id="3-going-back-a-version" href="#3-going-back-a-version"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-going-back-a-version-dark.svg"><img src=".github/assets/sections/3-going-back-a-version.svg" alt="3. Going back a version" width="100%"></picture></a></p>
 
-The version before the current one stays in the repository, so a release that gives you trouble is easy to step back from:
+On x86_64 the version before the current one stays in the repository, so a release that gives you trouble is easy to step back from:
 
 ```sh
 flatpak remote-info --log junkerderprovinz io.github.junkerderprovinz.arrowloop
@@ -90,13 +90,15 @@ flatpak update --commit=<commit from the log> io.github.junkerderprovinz.arrowlo
 
 A plain `flatpak update` later brings you back to the newest one.
 
+On ARM only the newest version stays in the repository, because GitHub Pages has no room for two of each. Older ones are on each app's release page as `.flatpak` files.
+
 <br>
 
 <p><a id="4-how-it-is-built" href="#4-how-it-is-built"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/4-how-it-is-built-dark.svg"><img src=".github/assets/sections/4-how-it-is-built.svg" alt="4. How it is built" width="100%"></picture></a></p>
 
 [`publish.yml`](.github/workflows/publish.yml) runs `build.sh` and puts the result on GitHub Pages. It runs when an app publishes a release, once a week, and on every push to `main`.
 
-`build.sh` starts from the repository that is already published, so the history survives the rebuild. For every app in [`apps.txt`](apps.txt) it downloads the amd64 and arm64 bundles of the newest release and commits each one on top of the version before it, signed. Then it adds the update deltas, keeps the newest two versions of each app (`KEEP_VERSIONS`) and writes the `.flatpakrepo`, the `.flatpakref` files and the page. The build stops at 900 MB, a good way below what Pages will serve.
+`build.sh` starts from the repository that is already published, so the history survives the rebuild. For every app in [`apps.txt`](apps.txt) it downloads the amd64 and arm64 bundles of the newest release and commits each one on top of the version before it, signed. Then it adds the update deltas, keeps the newest two versions of each app for x86_64 (`KEEP_VERSIONS`) and the newest one for ARM, and writes the `.flatpakrepo`, the `.flatpakref` files and the page. The build stops at 900 MB, a good way below what Pages will serve.
 
 <br>
 
